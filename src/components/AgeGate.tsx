@@ -18,7 +18,7 @@ import { useDialog } from "@/lib/use-dialog";
 
 /** Pages that open without the gate, by the owner's choice. */
 const isUngated = (pathname: string) =>
-  pathname === "/bring-a-friend" || pathname.startsWith("/offer/");
+  pathname === "/bring-a-friend" || pathname === "/staff" || pathname.startsWith("/offer/");
 
 /**
  * Age verification gate.

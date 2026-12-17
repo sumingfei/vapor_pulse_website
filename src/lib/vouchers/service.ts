@@ -1,6 +1,6 @@
 import "server-only";
 
-import { referrals, type DiscountKind } from "@/data/referrals";
+import { referrals } from "@/data/referrals";
 
 import { newOfferCode } from "./code";
 import { now, type Database } from "./db";
@@ -21,7 +21,6 @@ export type Voucher = {
   role: "referrer" | "friend";
   expiresAt: number;
   redeemedAt: number | null;
-  redeemedAs: DiscountKind | null;
   status: Status;
 };
 
@@ -132,7 +131,7 @@ export async function claimOffer(
 export async function listVouchers(db: Database, phone: string): Promise<Voucher[]> {
   const { results } = await db
     .prepare(
-      `SELECT id, role, expires_at, redeemed_at, redeemed_as FROM vouchers
+      `SELECT id, role, expires_at, redeemed_at FROM vouchers
        WHERE phone = ? ORDER BY redeemed_at IS NOT NULL, created_at DESC`,
     )
     .bind(phone)
@@ -141,14 +140,12 @@ export async function listVouchers(db: Database, phone: string): Promise<Voucher
       role: "referrer" | "friend";
       expires_at: number;
       redeemed_at: number | null;
-      redeemed_as: DiscountKind | null;
     }>();
   return results.map((v) => ({
     id: v.id,
     role: v.role,
     expiresAt: v.expires_at,
     redeemedAt: v.redeemed_at,
-    redeemedAs: v.redeemed_as,
     status: statusOf(v.redeemed_at, v.expires_at),
   }));
 }
@@ -156,14 +153,14 @@ export async function listVouchers(db: Database, phone: string): Promise<Voucher
 /** True only for the one call that actually used the voucher. */
 export async function redeemVoucher(
   db: Database,
-  input: { id: string; as: DiscountKind; staff: string },
+  input: { id: string; staff: string },
 ): Promise<boolean> {
   const { meta } = await db
     .prepare(
-      `UPDATE vouchers SET redeemed_at = ?1, redeemed_by = ?2, redeemed_as = ?3
-       WHERE id = ?4 AND redeemed_at IS NULL AND expires_at > ?1`,
+      `UPDATE vouchers SET redeemed_at = ?1, redeemed_by = ?2
+       WHERE id = ?3 AND redeemed_at IS NULL AND expires_at > ?1`,
     )
-    .bind(now(), input.staff, input.as, input.id)
+    .bind(now(), input.staff, input.id)
     .run();
   return meta.changes === 1;
 }

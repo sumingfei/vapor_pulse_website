@@ -12,8 +12,7 @@ import {
   type OfferView,
   type Result,
 } from "@/app/actions/staff";
-import { referrals, type DiscountKind } from "@/data/referrals";
-import type { Voucher } from "@/lib/vouchers/service";
+import { referrals } from "@/data/referrals";
 
 import { QrScanner } from "./QrScanner";
 import { VoucherCard } from "./VoucherCard";
@@ -138,15 +137,14 @@ export function StaffConsole({ initialOffer }: { initialOffer: Result<OfferView>
               <VoucherCard key={voucher.id} voucher={voucher}>
                 {voucher.status === "active" && (
                   <UseVoucher
-                    voucher={voucher}
                     pending={pending}
-                    onUse={(as) =>
+                    onUse={() =>
                       run(
-                        () => applyVoucher({ id: voucher.id, as, phone: screen.customer.phone }),
+                        () => applyVoucher({ id: voucher.id, phone: screen.customer.phone }),
                         (customer) => ({
                           at: "customer",
                           customer,
-                          notice: `Voucher used. Take ${referrals.discounts[as].label} this purchase.`,
+                          notice: `Voucher redeemed. Give ${referrals.discounts.percent.label}, or ${referrals.discounts.amount.label} if they spend $50 or more.`,
                         }),
                       )
                     }
@@ -219,43 +217,26 @@ function ClaimForm({
 }
 
 /** Two taps on purpose: using a voucher cannot be undone. */
-function UseVoucher({
-  voucher,
-  pending,
-  onUse,
-}: {
-  voucher: Voucher;
-  pending: boolean;
-  onUse: (as: DiscountKind) => void;
-}) {
-  const [choice, setChoice] = useState<DiscountKind>();
-  const kinds = Object.keys(referrals.discounts) as DiscountKind[];
-
-  if (choice) {
-    const { label, terms } = referrals.discounts[choice];
+function UseVoucher({ pending, onUse }: { pending: boolean; onUse: () => void }) {
+  const [confirming, setConfirming] = useState(false);
+  if (!confirming) {
     return (
-      <div className="mt-4 space-y-3">
-        <p className="text-fog-50 text-sm">
-          Use {label} now? {terms}. This cannot be undone.
-        </p>
-        <div className="grid grid-cols-2 gap-3">
-          <button type="button" onClick={() => setChoice(undefined)} className="btn btn-secondary h-12 text-sm">
-            Cancel
-          </button>
-          <button type="button" disabled={pending} onClick={() => onUse(choice)} className="btn btn-primary h-12 text-sm disabled:opacity-60">
-            Use {label}
-          </button>
-        </div>
-      </div>
+      <button type="button" onClick={() => setConfirming(true)} className="btn btn-primary mt-4 h-12 w-full text-base">
+        Redemption voucher
+      </button>
     );
   }
   return (
-    <div className="mt-4 grid grid-cols-2 gap-3">
-      {kinds.map((kind) => (
-        <button key={`${voucher.id}-${kind}`} type="button" onClick={() => setChoice(kind)} className="btn btn-secondary h-12 text-sm">
-          Use {referrals.discounts[kind].label}
+    <div className="mt-4 space-y-3">
+      <p className="text-fog-50 text-sm">Redeem this voucher now? This cannot be undone.</p>
+      <div className="grid grid-cols-2 gap-3">
+        <button type="button" onClick={() => setConfirming(false)} className="btn btn-secondary h-12 text-sm">
+          Cancel
         </button>
-      ))}
+        <button type="button" disabled={pending} onClick={onUse} className="btn btn-primary h-12 text-sm disabled:opacity-60">
+          Yes, redeem
+        </button>
+      </div>
     </div>
   );
 }

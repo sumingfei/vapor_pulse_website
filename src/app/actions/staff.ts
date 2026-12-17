@@ -2,7 +2,6 @@
 
 import { redirect } from "next/navigation";
 
-import { isDiscountKind } from "@/data/referrals";
 import { parseOfferCode } from "@/lib/vouchers/code";
 import { getDb, withinLimit } from "@/lib/vouchers/db";
 import { formatPhone, maskPhone, parsePhone } from "@/lib/vouchers/phone";
@@ -139,14 +138,11 @@ export async function findCustomer(input: string): Promise<Result<CustomerView>>
 
 export async function applyVoucher(input: {
   id: string;
-  as: string;
   phone: string;
 }): Promise<Result<CustomerView>> {
   const staff = await getStaff();
   if (!staff) return SIGNED_OUT;
-  const as = String(input.as);
-  if (!isDiscountKind(as)) return fail("Choose which discount to use.");
-  const used = await redeemVoucher(await getDb(), { id: String(input.id), as, staff: staff.phone });
+  const used = await redeemVoucher(await getDb(), { id: String(input.id), staff: staff.phone });
   if (!used) return fail("That voucher has already been used or has expired.");
   return findCustomer(input.phone);
 }

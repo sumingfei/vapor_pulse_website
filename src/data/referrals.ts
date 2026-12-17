@@ -4,7 +4,7 @@
  */
 export const referrals = {
   programName: "Bring a Friend",
-  /** A voucher is good for ONE of these; the choice is made when it is used. */
+  /** A voucher is good for ONE of these; the choice is made at the register. */
   discounts: {
     percent: {
       label: "20% off",
@@ -19,11 +19,5 @@ export const referrals = {
     },
   },
   /** How long a voucher lasts once it is issued. */
-  voucherValidDays: 60,
+  voucherValidDays: 120,
 } as const;
-
-export type DiscountKind = keyof typeof referrals.discounts;
-
-export function isDiscountKind(value: string): value is DiscountKind {
-  return value in referrals.discounts;
-}
