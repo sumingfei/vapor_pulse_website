@@ -101,7 +101,7 @@ Two variants, same split as the posters above:
 
 Both advertise the 388-point
 mystery box tier, the prize ladder from the shop's "Mystery Gifts" sheet
-(grand prizes TV and PlayStation down to a squishy or any 3 snacks), and a QR
+(grand prize $500 store credit down to a squishy or any 3 snacks), and a QR
 to `https://vaporpulseshop.com/rewards`. It deliberately prints no odds or
 counts, since the prize sheet and the gift sequence don't agree on totals.
 
@@ -117,3 +117,43 @@ cd assets/print && python3 src/export.py mystery-giveaway-poster-letter mystery-
 
 `build_mystery.py` fails if the mystery box tier in `src/data/rewards.ts` no
 longer costs 388 points. `src/gen-rewards-qr.js` regenerates the QR.
+
+## Mystery Giveaway grand prize poster (US Letter)
+
+A companion to the mystery giveaway poster that promotes the tier 1 prize,
+**$500 store credit**, hidden in one of the 388-point mystery boxes. Same
+two variants:
+
+| File | Use |
+| --- | --- |
+| `grand-prize-poster-letter.pdf` | Neon on black, with a gold glow behind the prize and a gold-tinted frame. |
+| `grand-prize-poster-letter-light.pdf` | White page for the office printer, with a soft gold glow behind the prize and a darkened gold that reads as ink. |
+
+It reuses the mystery poster's QR (`vaporpulseshop.com/rewards`), claim strip
+and fine print, and says nothing about how many $500 boxes exist.
+`build_mystery.py` builds it along with the mystery posters; export with:
+
+```bash
+cd assets/print && python3 src/export.py grand-prize-poster-letter grand-prize-poster-letter-light
+```
+
+The "Tier 1" headline gold glow uses `filter: drop-shadow` rather than
+`text-shadow`: a text-shadow paints under the gradient-clipped text and greys
+the gold out.
+
+## Bring a Friend poster (US Letter)
+
+Customer and friend each get a discount voucher: **20% off any purchase**, or
+**$20 off a qualifying purchase of $50 or more**. Same two variants:
+
+| File | Use |
+| --- | --- |
+| `bring-a-friend-poster-letter.pdf` | Neon on black, for a print shop or borderless printer. |
+| `bring-a-friend-poster-letter-light.pdf` | White page for the office printer. |
+
+There is no QR because the offer isn't on the website. `build_mystery.py`
+builds it along with the posters above; export with:
+
+```bash
+cd assets/print && python3 src/export.py bring-a-friend-poster-letter bring-a-friend-poster-letter-light
+```

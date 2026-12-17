@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vapor Pulse — Mystery Giveaway Grand Prize</title>
+<style>
+  @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:block;
+    src:url(data:font/woff2;base64,__ANTON__) format('woff2');}
+  @font-face{font-family:'InterVar';font-style:normal;font-weight:100 900;font-display:block;
+    src:url(data:font/woff2;base64,__INTER__) format('woff2');}
+
+  /* US Letter. Sibling of the mystery giveaway poster: same sheet, frame and
+     glows, with gold added as the "top prize" colour (the mystery poster
+     already uses this gold for its grand prizes). */
+  @page{ size:letter; margin:0; }
+
+  *{ margin:0; padding:0; box-sizing:border-box;
+     -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  html,body{ width:215.9mm; height:279.4mm; }
+
+  body{
+    font-family:'InterVar',system-ui,sans-serif;
+    background:#05060B; color:#CCD6EC;
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+
+  .sheet{
+    position:relative;
+    width:215.9mm; height:279.4mm; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center;
+    padding:11mm 16mm 10mm;
+  }
+
+  /* ---- neon atmosphere -------------------------------------------------- */
+  .glow{ position:absolute; border-radius:50%; filter:blur(26mm); pointer-events:none; }
+  .glow-cyan   { width:150mm; height:110mm; top:-42mm;  left:-40mm;  background:#62D2F9; opacity:.24; }
+  .glow-mag    { width:140mm; height:120mm; top:150mm;  right:-60mm; background:#E037F6; opacity:.26; }
+  .glow-violet { width:170mm; height:120mm; bottom:-48mm; left:14mm; background:#805BF1; opacity:.24; }
+  /* Gold light source sitting right behind the $500. */
+  .glow-gold   { width:160mm; height:105mm; top:78mm;   left:28mm;   background:#FFB800; opacity:.36; }
+
+  .sheet > *:not(.glow):not(.frame){ position:relative; }
+
+  .frame{
+    position:absolute; inset:7mm; border-radius:5mm;
+    border:0.5mm solid rgba(255,214,120,.34);
+    box-shadow:0 0 7mm rgba(255,200,60,.16) inset, 0 0 4mm rgba(224,55,246,.16);
+  }
+
+  /* ---- masthead + headline ---------------------------------------------- */
+  .wordmark{ height:15mm; mix-blend-mode:screen; }
+
+  .kicker{
+    margin-top:3mm;
+    font-size:4.3mm; font-weight:700; letter-spacing:.42em; text-indent:.42em;
+    text-transform:uppercase; color:#9AE8FF;
+  }
+
+  h1{
+    margin-top:1.5mm; white-space:nowrap;
+    font-family:'Anton',Arial Narrow,sans-serif;
+    font-weight:400; text-transform:uppercase;
+    font-size:21mm; line-height:1; letter-spacing:.012em;
+    color:#FFFFFF; text-align:center;
+    text-shadow:0 0 5mm rgba(98,210,249,.55), 0 0 12mm rgba(224,55,246,.35);
+  }
+  /* Its glow comes from a drop-shadow filter, not text-shadow: a text-shadow
+     paints under the transparent clipped text and greys the gold out. */
+  h1 .accent{
+    text-shadow:none; filter:drop-shadow(0 0 3mm rgba(255,184,0,.55));
+    background:linear-gradient(95deg,#FFE7A3 0%,#FFC83C 45%,#FF9F1C 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  /* ---- the prize -------------------------------------------------------- */
+  .prize{ margin:auto 0; display:flex; flex-direction:column; align-items:center; }
+  .prize .tier{
+    padding:1.5mm 4mm; border-radius:99mm;
+    font-size:3.6mm; font-weight:800; letter-spacing:.24em; text-indent:.24em;
+    text-transform:uppercase; color:#FFC83C;
+    border:0.45mm solid rgba(255,200,60,.65);
+    box-shadow:0 0 4mm rgba(255,200,60,.35), 0 0 4mm rgba(255,200,60,.2) inset;
+  }
+  .prize .amount{
+    margin-top:3mm;
+    font-family:'Anton',Arial Narrow,sans-serif;
+    font-size:80mm; line-height:.86; letter-spacing:.01em; color:#FFF6DA;
+    text-shadow:
+      0 0 3mm rgba(255,200,60,.95),
+      0 0 10mm rgba(255,170,30,.7),
+      0 0 20mm rgba(255,150,0,.4);
+  }
+  .prize .amount sup{ font-size:.5em; vertical-align:.62em; margin-right:1mm; }
+  .prize .what{
+    margin-top:2mm;
+    font-family:'Anton',Arial Narrow,sans-serif;
+    font-size:17mm; line-height:1; text-transform:uppercase; letter-spacing:.1em; text-indent:.1em;
+    color:#FFFFFF;
+    text-shadow:0 0 4mm rgba(255,200,60,.5), 0 0 10mm rgba(224,55,246,.3);
+  }
+  .prize .spend{
+    margin-top:3mm;
+    font-size:5mm; font-weight:600; color:#E4EAF8; text-align:center;
+  }
+
+
+  /* ---- how to claim ----------------------------------------------------- */
+  .claim{
+    width:100%;
+    display:flex; align-items:center; gap:6mm;
+  }
+  .puff{ height:30mm; mix-blend-mode:screen; flex:none; }
+  .claim-copy{ flex:1; }
+  .claim-copy .big{
+    font-family:'Anton',Arial Narrow,sans-serif;
+    font-size:8.6mm; line-height:1.02; text-transform:uppercase; color:#FFFFFF;
+    text-shadow:0 0 4mm rgba(224,55,246,.5);
+  }
+  .claim-copy p{ margin-top:2mm; font-size:3.7mm; line-height:1.45; color:#98A4C0; }
+
+  .qr-card{
+    flex:none; width:37mm;
+    background:#FFFFFF; border-radius:3.5mm;
+    padding:3.2mm 3.2mm 2.4mm;
+    display:flex; flex-direction:column; align-items:center;
+    box-shadow:0 0 9mm rgba(98,210,249,.4), 0 0 18mm rgba(224,55,246,.2);
+  }
+  .qr-card img{ width:30.6mm; height:30.6mm; display:block; }
+  .qr-card span{
+    margin-top:1.8mm;
+    font-size:2.7mm; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    color:#05060B; text-align:center; line-height:1.25;
+  }
+
+  .fine{
+    margin-top:3mm; padding-top:2.6mm; width:100%; text-align:center;
+    border-top:0.4mm solid rgba(152,164,192,.22);
+    font-size:2.9mm; font-weight:500; letter-spacing:.03em; color:#7B89A7;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="glow glow-cyan"></div>
+  <div class="glow glow-mag"></div>
+  <div class="glow glow-violet"></div>
+  <div class="glow glow-gold"></div>
+  <div class="frame"></div>
+
+  <img class="wordmark" src="data:image/png;base64,__WORDMARK__" alt="Vapor Pulse">
+
+  <div class="kicker">Loyalty Mystery Giveaway</div>
+
+  <h1>The <span class="accent">Grand Prize</span></h1>
+
+  <div class="prize">
+    <div class="tier">Tier 1</div>
+    <div class="amount"><sup>$</sup>500</div>
+    <div class="what">Store credit</div>
+    <div class="spend">To spend in store at Vapor Pulse.</div>
+  </div>
+
+
+  <div class="claim">
+    <img class="puff" src="data:image/png;base64,__PUFF__" alt="">
+    <div class="claim-copy">
+      <div class="big">Hit 388 loyalty points?<br>Ask at the counter.</div>
+      <p>We&rsquo;ll check your balance. Not a member yet?
+         Ask us to start earning points today.</p>
+    </div>
+    <div class="qr-card">
+      <img src="data:image/svg+xml;base64,__QR__" alt="QR code linking to vaporpulseshop.com/rewards">
+      <span>See all<br>rewards</span>
+    </div>
+  </div>
+
+  <div class="fine">While supplies last. Must be 21+.</div>
+</div>
+</body>
+</html>

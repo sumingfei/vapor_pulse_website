@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the US Letter "Loyalty Mystery Giveaway" posters (dark + light).
+"""Build the US Letter "Loyalty Mystery Giveaway" posters (dark + light) and
+the $500 store credit grand prize poster, and the Bring a Friend poster.
 
 Reads the point cost from src/data/rewards.ts so the poster fails loudly
 instead of advertising a stale price if the mystery box tier moves.
@@ -35,6 +36,10 @@ subs = {
 VARIANTS = [
     ("template-mystery.html", "mystery-giveaway-poster-letter.html"),
     ("template-mystery-light.html", "mystery-giveaway-poster-letter-light.html"),
+    ("template-grand-prize.html", "grand-prize-poster-letter.html"),
+    ("template-grand-prize-light.html", "grand-prize-poster-letter-light.html"),
+    ("template-bring-a-friend.html", "bring-a-friend-poster-letter.html"),
+    ("template-bring-a-friend-light.html", "bring-a-friend-poster-letter-light.html"),
 ]
 
 for tpl, out_name in VARIANTS:
