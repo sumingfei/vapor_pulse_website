@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Gift, MessageCircle, Store } from "lucide-react";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -9,6 +10,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { business } from "@/data/business";
+import { referrals } from "@/data/referrals";
 import { hasRewardDetails, rewards } from "@/data/rewards";
 import { breadcrumbSchema } from "@/lib/schema";
 import { cn } from "@/lib/utils";
@@ -108,6 +110,23 @@ export default function RewardsPage() {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="container-vp pb-12">
+        <div className="panel panel-lit flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div>
+            <h2 className="text-2xl font-semibold">{referrals.programName}</h2>
+            <p className="text-fog-400 mt-2 max-w-xl text-sm leading-relaxed">
+              Send a friend an offer. When they redeem it in store, you both get a
+              voucher: {referrals.discounts.percent.label} any purchase, or{" "}
+              {referrals.discounts.amount.label} a qualifying purchase of $50 or
+              more.
+            </p>
+          </div>
+          <Link href="/bring-a-friend" className="btn btn-secondary h-12 shrink-0 px-6 text-base">
+            Generate my offer
+          </Link>
         </div>
       </section>
 

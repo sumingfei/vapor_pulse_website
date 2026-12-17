@@ -19,6 +19,15 @@
 			"service": "vapor-pulse-website"
 		}
 	],
+	"d1_databases": [
+		{
+			// Bring a Friend vouchers. Tables come from ./migrations.
+			"binding": "VOUCHERS_DB",
+			"database_name": "vapor-pulse-vouchers",
+			"database_id": "fda15b27-1bb1-44e2-a435-1824137ed106",
+			"migrations_dir": "migrations"
+		}
+	],
 	"images": {
 		// Enable image optimization
 		// see https://opennext.js.org/cloudflare/howtos/image

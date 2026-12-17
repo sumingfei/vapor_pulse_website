@@ -72,6 +72,35 @@ sending domain is verified, so either verify a domain and set
 `CONTACT_FROM_EMAIL`, or register the Resend account with the shop inbox.
 On Cloudflare, set the key as a Worker secret: `wrangler secret put RESEND_API_KEY`.
 
+## Bring a Friend vouchers
+
+| Page | Who | What |
+| --- | --- | --- |
+| `/bring-a-friend` | Customer | Sign in with a phone number, see vouchers, generate an offer |
+| `/offer/<code>` | Friend | One phone screen with a QR code, made to be screenshotted |
+| `/staff` | Store | Sign in with a phone number and own passcode; scan an offer, add both vouchers, use a voucher |
+
+Each customer has one permanent QR code that never expires and works for any
+number of new friends; each friend counts once. A phone number that already has vouchers
+cannot be a "new friend". Voucher expiry is in `src/data/referrals.ts`.
+Data lives in Cloudflare D1 (`migrations/`); the rules are in
+`src/lib/vouchers/service.ts`, enforced inside a single transaction.
+
+**Local:** run `npx wrangler d1 migrations apply VOUCHERS_DB --local` once, then
+`npm run dev`.
+
+Customer sign-in is the phone number alone, with no code, so anyone who knows a
+customer's number can open their page. Staff should check who they are serving
+before using a voucher.
+
+**Staff** live in the `staff` table, not in git. `passcode_hash` is the SHA-256 of
+`<phone>:<passcode>` with the phone as `+1XXXXXXXXXX`. Deleting a row signs that
+person out at once.
+
+**Database:** the `vapor-pulse-vouchers` database exists and its id is in
+`wrangler.jsonc`. After adding a new migration, run
+`npx wrangler d1 migrations apply VOUCHERS_DB --remote`.
+
 ## Store hours
 
 `src/lib/hours.ts` is the single source of truth for open/closed logic. All

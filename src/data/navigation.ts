@@ -16,6 +16,7 @@ export const mainNav: NavLink[] = [
 export const footerNav: NavLink[] = [
   { href: "/products", label: "Products" },
   { href: "/rewards", label: "Rewards" },
+  { href: "/bring-a-friend", label: "Bring a Friend" },
   { href: "/about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/suggest", label: "Suggestion Box" },

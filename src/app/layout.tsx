@@ -5,6 +5,7 @@ import { AgeGate } from "@/components/AgeGate";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { business } from "@/data/business";
 import { AGE_GATE_INLINE_SCRIPT } from "@/lib/age-gate";
 import { localBusinessSchema, websiteSchema } from "@/lib/schema";
@@ -87,15 +88,19 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <Header />
+        <SiteChrome>
+          <Header />
+        </SiteChrome>
 
         {/* Bottom padding clears the fixed mobile action bar. */}
         <main id="main" className="pb-24 lg:pb-0">
           {children}
         </main>
 
-        <Footer />
-        <MobileActionBar />
+        <SiteChrome>
+          <Footer />
+          <MobileActionBar />
+        </SiteChrome>
         <AgeGate />
 
         <script

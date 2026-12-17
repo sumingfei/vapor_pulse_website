@@ -54,9 +54,26 @@ export default function PrivacyPage() {
               What this site collects
             </h2>
             <p className="text-fog-400 mt-3 text-sm leading-relaxed sm:text-base">
-              This website has no accounts, no shopping cart and no payment
-              processing. We do not ask for your name, address or payment
-              details anywhere on it.
+              This website has no shopping cart and no payment processing, and
+              never asks for payment details. The only accounts are for the
+              optional Bring a Friend vouchers described below.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-fog-50 text-xl uppercase tracking-wide">
+              Bring a Friend vouchers
+            </h2>
+            <p className="text-fog-400 mt-3 text-sm leading-relaxed sm:text-base">
+              If you sign in for vouchers, we store your phone number, your
+              first name, your offer code, the friends who use it, and the vouchers you earn and
+              use. Anyone with your offer sees your first name. If a friend
+              uses an offer in store, we store their first name and phone
+              number too, so they can use their voucher. Signing in takes only a
+              phone number, so anyone who enters yours can see your first name,
+              offer and vouchers. A cookie keeps you signed in for 30 days. We
+              do not text you. To have your information deleted, contact us using the
+              details at the end of this page.
             </p>
           </div>
 

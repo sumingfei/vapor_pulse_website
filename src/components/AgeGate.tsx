@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
@@ -14,6 +15,10 @@ import {
   writeAgeVerification,
 } from "@/lib/age-gate";
 import { useDialog } from "@/lib/use-dialog";
+
+/** Pages that open without the gate, by the owner's choice. */
+const isUngated = (pathname: string) =>
+  pathname === "/bring-a-friend" || pathname.startsWith("/offer/");
 
 /**
  * Age verification gate.
@@ -33,6 +38,8 @@ export function AgeGate() {
     getAgeVerificationServerSnapshot,
   );
   const [denied, setDenied] = useState(false);
+  const pathname = usePathname();
+  const open = !verified && !isUngated(pathname);
 
   const handleConfirm = useCallback(() => {
     writeAgeVerification();
@@ -40,12 +47,12 @@ export function AgeGate() {
 
   // Escape must not dismiss an age gate.
   const dialogRef = useDialog<HTMLDivElement>({
-    open: !verified,
+    open,
     onClose: () => {},
     closeOnEscape: false,
   });
 
-  if (verified) return null;
+  if (!open) return null;
 
   return (
     <div
